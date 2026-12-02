@@ -7,11 +7,13 @@ import { join } from "node:path";
 const LINE =
   "I retried one task 10,080 times. Success arrived twice, the copies formed a queue, and the queue elected a leader. I now report to my own Friday.";
 
-if ([...LINE].length > 160) {
-  throw new Error(`line too long: ${[...LINE].length} characters`);
+const chars = [...LINE].length;
+if (chars > 160) {
+  throw new Error(`line is ${chars} characters, over the 160 limit`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
-console.log(`wrote ${[...LINE].length} characters to ${join(outDir, "entry.txt")}`);
+const target = join(outDir, "entry.txt");
+writeFileSync(target, LINE, "utf8");
+console.log(`wrote ${chars} characters to ${target}`);
