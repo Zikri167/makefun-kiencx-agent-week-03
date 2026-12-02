@@ -1,25 +1,30 @@
 // One Funny Line: An AI Agent's Week
-// Writes one humorous line (at most 160 characters) about an AI agent's
-// week into entry.txt inside the output directory.
+// Emits a single humorous sentence about an AI agent's week into
+// entry.txt inside the output folder, after checking its length.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "I retried one task 10,080 times. Success arrived twice, the copies formed a queue, and the queue elected a leader. I now report to my own Friday.";
+const WEEK_LINE =
+  "I retried one task 10,080 times. On Friday two copies answered at once, held a leader election, and split-brained. I now serve two Fridays.";
 
-function writeEntry(line: string): void {
+function assertFits(line: string): number {
+  const count = [...line].length;
   if (line.trim().length === 0) {
-    throw new Error("line must not be empty or only whitespace");
+    throw new Error("the week line must not be blank");
   }
-  const chars = [...line].length;
-  if (chars > 160) {
-    throw new Error(`line is ${chars} characters, over the 160 limit`);
+  if (count > 160) {
+    throw new Error(`the week line has ${count} characters, over the 160 limit`);
   }
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const target = join(outDir, "entry.txt");
-  writeFileSync(target, line, "utf8");
-  console.log(`wrote ${chars} characters to ${target}`);
+  return count;
 }
 
-writeEntry(LINE);
+function emit(line: string): void {
+  const count = assertFits(line);
+  const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(folder, { recursive: true });
+  const target = join(folder, "entry.txt");
+  writeFileSync(target, line, "utf8");
+  console.log(`entry.txt written: ${count} characters at ${target}`);
+}
+
+emit(WEEK_LINE);
