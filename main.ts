@@ -12,6 +12,9 @@ function assertFits(line: string): number {
   if (line.trim().length === 0) {
     throw new Error("the week line must not be blank");
   }
+  if (line.includes("\n")) {
+    throw new Error("the week line must stay on a single line");
+  }
   if (count > 160) {
     throw new Error(`the week line has ${count} characters, over the 160 limit`);
   }
@@ -24,7 +27,8 @@ function emit(line: string): void {
   mkdirSync(folder, { recursive: true });
   const target = join(folder, "entry.txt");
   writeFileSync(target, line, "utf8");
-  console.log(`entry.txt written: ${count} characters at ${target}`);
+  const bytes = Buffer.byteLength(line, "utf8");
+  console.log(`entry.txt written: ${count} characters, ${bytes} bytes at ${target}`);
 }
 
 emit(WEEK_LINE);
